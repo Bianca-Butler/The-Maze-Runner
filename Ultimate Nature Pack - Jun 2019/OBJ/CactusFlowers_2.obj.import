@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cev2kvxyt7s0i"
+path="res://.godot/imported/CactusFlowers_2.obj-8e9263bc9a488c3ece471fbb9f7b3528.mesh"
+
+[deps]
+
+files=["res://.godot/imported/CactusFlowers_2.obj-8e9263bc9a488c3ece471fbb9f7b3528.mesh"]
+
+source_file="res://Ultimate Nature Pack - Jun 2019/OBJ/CactusFlowers_2.obj"
+dest_files=["res://.godot/imported/CactusFlowers_2.obj-8e9263bc9a488c3ece471fbb9f7b3528.mesh", "res://.godot/imported/CactusFlowers_2.obj-8e9263bc9a488c3ece471fbb9f7b3528.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

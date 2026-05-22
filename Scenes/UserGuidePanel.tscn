@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://bglr35q12vkcb"]
+
+[ext_resource type="Script" uid="uid://d0b55gmllyirh" path="res://Scripts/user_guide_panel.gd" id="1_cligp"]
+[ext_resource type="Texture2D" uid="uid://bhluvj0mx0405" path="res://assets/MainMenuScreenShot.png" id="2_vs56w"]
+[ext_resource type="Texture2D" uid="uid://dk0y0gpvyvr81" path="res://assets/GameControls.png" id="3_7fv3h"]
+[ext_resource type="Texture2D" uid="uid://cv3aqss2l1a4i" path="res://assets/MazeEnvironmentScreenShot.png" id="4_jatwx"]
+[ext_resource type="Texture2D" uid="uid://dypamsyygkj2k" path="res://assets/MemoryCardGameScreenShot.png" id="5_dauer"]
+[ext_resource type="Texture2D" uid="uid://dw7y7xsvoqgtg" path="res://assets/TheGrieverScreenShot.png" id="6_aty2d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n45e2"]
+bg_color = Color(0, 0.2221455, 0.08975855, 1)
+border_color = Color(0.92, 0.91080004, 0.91708666, 0)
+
+[node name="UserGuidePanel" type="Panel" unique_id=2036315370]
+custom_minimum_size = Vector2(1920, 1080)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+localize_numeral_system = false
+theme_override_styles/panel = SubResource("StyleBoxFlat_n45e2")
+script = ExtResource("1_cligp")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=440810659]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+scroll_hint_mode = 1
+tile_scroll_hint = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1501742904]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HowToStart" type="RichTextLabel" parent="ScrollContainer/VBoxContainer" unique_id=1767331438]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 16
+bbcode_enabled = true
+text = "[font_size=55]User Guide[/font_size]
+[font_size=25]*Scroll To See All*[/font_size]
+[font_size=35]How to start the game?[/font_size]
+[font_size=30]Press Start Game Button[/font_size]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="ScrollContainer/VBoxContainer" unique_id=1665448941]
+layout_mode = 2
+texture = ExtResource("2_vs56w")
+stretch_mode = 5
+
+[node name="Controls" type="RichTextLabel" parent="ScrollContainer/VBoxContainer" unique_id=1711645419]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 16
+bbcode_enabled = true
+text = "
+[font_size=35]How to move your character around?[/font_size]
+[font_size=30]Use the WASD or Arrow keys to move.
+Use the mouse/trackpad to look around and click. 
+Use the Space key to jump.[/font_size]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="ScrollContainer/VBoxContainer" unique_id=968485935]
+layout_mode = 2
+texture = ExtResource("3_7fv3h")
+stretch_mode = 5
+
+[node name="GameFeature" type="RichTextLabel" parent="ScrollContainer/VBoxContainer" unique_id=1215115457]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 16
+bbcode_enabled = true
+text = "
+[font_size=35]Main Features[/font_size]
+[font_size=30]This is the maze the player must navigate.
+The maze layout stays the same across all levels, but the environment changes depending on the level.[/font_size]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="TextureRect3" type="TextureRect" parent="ScrollContainer/VBoxContainer" unique_id=2073513801]
+layout_mode = 2
+texture = ExtResource("4_jatwx")
+stretch_mode = 5
+
+[node name="InputsAndOutputs" type="RichTextLabel" parent="ScrollContainer/VBoxContainer" unique_id=1813555945]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 16
+bbcode_enabled = true
+text = "
+[font_size=35]Examples of Inputs & Outputs[/font_size]
+[font_size=30]The player will have a chance to encounter one of the three minigames when entering one of the maze pathways.
+ Memory Game
+Input: The player clicks a card in the Memory Game
+Output: The card flips over and reveals its symbol[/font_size]
+"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="TextureRect4" type="TextureRect" parent="ScrollContainer/VBoxContainer" unique_id=1880862032]
+layout_mode = 2
+texture = ExtResource("5_dauer")
+stretch_mode = 5
+
+[node name="InputsAndOutputs2" type="RichTextLabel" parent="ScrollContainer/VBoxContainer" unique_id=1439932400]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 16
+bbcode_enabled = true
+text = "[font_size=30]
+Griever
+Input: The player enters the Griever’s trigger zone
+Output: The Griever spawns and begins chasing the player
+[/font_size]
+"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="TextureRect5" type="TextureRect" parent="ScrollContainer/VBoxContainer" unique_id=1476785851]
+layout_mode = 2
+texture = ExtResource("6_aty2d")
+stretch_mode = 5
+
+[node name="BackButton" type="Button" parent="." unique_id=938720133]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -152.0
+offset_top = 37.0
+offset_right = -45.0
+offset_bottom = 119.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 40
+text = "Back"
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
