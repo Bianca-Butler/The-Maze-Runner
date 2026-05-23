@@ -1,7 +1,7 @@
 # The Maze Runner Game
 
 ## Overview
-The Maze Runner is an exploration game where the player is set in first-person perspective mode and navigates the 3D maze while encountering monsters, 2D mini-games, and the chance to collect power-ups. The player’s choices determine if they can progress through the levels and ultimately escape the maze.
+The Maze Runner is a 3D first-person, event-driven maze progression game where each path triggers a different outcome, such as a monster encounter or a 2D mini-game. A revive power-up can be found hidden in the environment, giving the player a second chance during mini-games. The player’s choices determine whether they survive the challenges and ultimately escape the maze.
 
 This project was created by a team of four Drexel University students for Computing and Informatics Design I & II courses.
 
