@@ -3,6 +3,7 @@ extends Node3D
 @export var level_path: String
 
 func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	GameState.current_level = level_path
 	
 	#Lines 6-12 Author: Janiyah Lizzimore jal547
@@ -19,7 +20,3 @@ func _ready() -> void:
 	# Delay respawn by ONE frame so Player exists
 	await get_tree().process_frame
 	
-	var spawn = $SpawnPoint
-	var player = get_node("player")
-	
-	player.global_transform = spawn.global_transform

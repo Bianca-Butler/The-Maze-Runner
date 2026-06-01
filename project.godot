@@ -35,7 +35,7 @@ Shortcuts/density_decrement=Object(Shortcut,"resource_local_to_scene":false,"res
 [application]
 
 config/name="maze runner"
-run/main_scene="uid://dh5n0bfosii47"
+run/main_scene="uid://cx1jkbxry3260"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 run/size/viewport_height=648
@@ -52,6 +52,7 @@ PowerUpUi="*uid://dss44k6f44now"
 
 [display]
 
+window/stretch/mode="canvas_items"
 window/stretch/scale=0.62
 window/main_scene="uid://dh5n0bfosii47"
 

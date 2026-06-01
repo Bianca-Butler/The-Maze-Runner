@@ -11,13 +11,12 @@ script = ExtResource("1_7hkq0")
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=946275269]
 z_index = -1
-offset_left = -16259.0
-offset_top = -10567.0
-offset_right = 24972.0
-offset_bottom = 10290.0
+offset_right = 1857.0
+offset_bottom = 1146.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 texture = ExtResource("2_u121h")
-expand_mode = 1
-stretch_mode = 1
+expand_mode = 3
 
 [node name="Click_Sound" type="AudioStreamPlayer2D" parent="." unique_id=931369244]
 stream = ExtResource("2_m4ccd")

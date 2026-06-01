@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://hmq3hmow7pl4"]
 
-[ext_resource type="Script" uid="uid://bha14r867iogi" path="res://Scripts/about_us.gd" id="1_hwkfr"]
+[ext_resource type="Script" uid="uid://koro0tm0xtn1" path="res://Scenes/About_Us.gd" id="1_hwkfr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hwkfr"]
-bg_color = Color(0.5647059, 0.4745098, 0.9529412, 1)
+bg_color = Color(0, 0.22352941, 0.09019608, 1)
 
 [node name="AboutUs" type="Panel" unique_id=1881145491]
 custom_minimum_size = Vector2(1920, 1080)

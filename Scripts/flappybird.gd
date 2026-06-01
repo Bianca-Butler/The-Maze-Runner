@@ -39,6 +39,7 @@ func _ready():
 	speed_y = 0.0
 	randomize()
 
+
 func _process(delta):
 	# Author: Bianca Butler bb3424 lines 43-45
 	# LOCK GAME LOGIC WHILE REVIVE POPUP IS OPEN
@@ -46,9 +47,15 @@ func _process(delta):
 		queue_redraw()
 		return
 
+	# Author: Maisha Rahman mr3798  lines 51-53 -- If the player has already won, freeze gameplay
+	if game_won:
+		queue_redraw()
+		return
+
 	if not game_started or game_over:
 		queue_redraw()
 		return
+
 	# Apply Gravity
 	speed_y += gravity
 	y += speed_y
@@ -76,6 +83,7 @@ func _process(delta):
 		
 		if p.top.position.x + p.top.size.x < -100:
 			obstacles.remove_at(i)
+
 	# Consolidated Collision & Boundary Check
 	if _check_collision() or y > screen_size.y or y < 0:
 		
@@ -90,6 +98,7 @@ func _process(delta):
 		trigger_game_over()
 	queue_redraw()
 
+
 func _input(event):
 	# Author: Bianca Butler bb3424 lines 94-96
 	# BLOCK ALL INPUT WHILE REVIVE POPUP IS ACTIVE
@@ -100,6 +109,7 @@ func _input(event):
 	if game_over and event.is_pressed():
 		get_tree().change_scene_to_file(GameState.current_level)
 		return
+
 	# Case 2: Game Won (User reached 5 points)
 	if game_won and event.is_pressed():
 		if GameState.current_level == "res://Scenes/Environment.tscn":
@@ -111,50 +121,65 @@ func _input(event):
 		elif GameState.current_level == ("res://Scenes/FourthLevel.tscn"):
 			get_tree().change_scene_to_file("res://Scenes/FifthLevel.tscn")
 		return
+
 	if not game_started:
 		if (event is InputEventMouseButton and event.pressed) or (event.is_action_pressed("ui_select")):
 			game_started = true
 			return
+
 	if event is InputEventMouseButton and not game_over:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			$Click_Sound.play()
 			speed_y = jump_force
+
 	if event.is_action_pressed("ui_select") and not game_over:
 		$Click_Sound.play()
 		speed_y = jump_force
+
+
 func _draw():
 	var default_font = Control.new().get_theme_default_font()
 	if not game_started:
-		draw_string(default_font, Vector2(screen_size.x/2 - 180, screen_size.y/2 - 60), "FLAPPY BIRD GAME", HORIZONTAL_ALIGNMENT_CENTER, -1, 48)
-		draw_string(default_font, Vector2(screen_size.x/2 - 180, screen_size.y/2 + 50), "Score 5 points To Win!", HORIZONTAL_ALIGNMENT_CENTER, -1, 42)
+		draw_string(default_font, Vector2(screen_size.x/2 - 170, screen_size.y/2 - 60), "FLAPPY BIRD GAME", HORIZONTAL_ALIGNMENT_CENTER, -1, 48)
+		draw_string(default_font, Vector2(screen_size.x/2 - 170, screen_size.y/2 + 60), "Score 5 points To Win!", HORIZONTAL_ALIGNMENT_CENTER, -1, 42)
 		# Draw the ball in a preview position
 		draw_circle(Vector2(x, y), circle_radius, Color.GHOST_WHITE)
 		return # Stop drawing the rest of the game until we start
+
+	draw_circle(Vector2(x + 4, y + 4), circle_radius, Color(0, 0, 0, 0.25))
+
 	# Draw ball
 	draw_circle(Vector2(x, y), circle_radius, Color.OLD_LACE)
+
 	# Draw pipes
 	for p in obstacles:
+		# Author: Maisha Rahman mr3798 lines 158-180 
+		var shadow_color = Color(0, 0, 0, 0.25)
+		draw_rect(Rect2(p.top.position + Vector2(4, 4), p.top.size), shadow_color)
+		draw_rect(Rect2(p.bottom.position + Vector2(4, 4), p.bottom.size), shadow_color)
+
 		# Fix: Use the actual Rect2 objects stored in the dictionary
 		draw_rect(p.top, Color.DARK_OLIVE_GREEN)
 		draw_rect(p.bottom, Color.DARK_OLIVE_GREEN)
+
 	default_font = Control.new().get_theme_default_font()
+
 	# Draw Live Score (Top Right)
 	var score_text = "Score: " + str(score)
 	draw_string(default_font, Vector2(screen_size.x - 220, 100), score_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 48)
+
 	# Draw Game Over Text
 	if game_over:
-		# Create a temporary reference to the default font
 		default_font = Control.new().get_theme_default_font()
-		# Draw the strings using that font
 		draw_string(default_font, Vector2(screen_size.x/2 - 50, screen_size.y/2), "YOU LOSE", HORIZONTAL_ALIGNMENT_CENTER, -1, 50)
+
 	if game_won:
 		default_font = Control.new().get_theme_default_font()
-		draw_string(default_font, Vector2(screen_size.x/2 - 100, screen_size.y/2), "YOU WIN!", HORIZONTAL_ALIGNMENT_CENTER, -1, 50)
+		draw_string(default_font, Vector2(screen_size.x/2 - 100, screen_size.y/2), "YOU WIN!!", HORIZONTAL_ALIGNMENT_CENTER, -1, 50)
 		return
 		
 
 func _spawn_pipe():
-	
 	var min_gap_y = 50.0
 	var max_gap_y = screen_size.y - 50.0 - gap_height
 	var gap_y = randf_range(min_gap_y, max_gap_y)
@@ -165,6 +190,7 @@ func _spawn_pipe():
 	var bottom_rect = Rect2(Vector2(start_x, gap_y + gap_height), Vector2(pipe_width, screen_size.y))
 	obstacles.append({"top": top_rect, "bottom": bottom_rect, "scored": false})
 
+
 func _check_collision() -> bool:
 	for p in obstacles:
 		if _circle_rect_overlap(x, y, circle_radius, p.top):
@@ -173,6 +199,7 @@ func _check_collision() -> bool:
 			return true
 	return false
 
+
 func _circle_rect_overlap(cx: float, cy: float, r: float, rect: Rect2) -> bool:
 	var closest_x = clamp(cx, rect.position.x, rect.position.x + rect.size.x)
 	var closest_y = clamp(cy, rect.position.y, rect.position.y + rect.size.y)
@@ -180,16 +207,19 @@ func _circle_rect_overlap(cx: float, cy: float, r: float, rect: Rect2) -> bool:
 	var dy = cy - closest_y
 	return (dx * dx + dy * dy) <= r * r
 
+
 func trigger_game_over():
 	game_over = true
 	$Game_Over_Sound.play()
 	print("Game Over!")
 	
+
 # Author: Bianca Butler bb3424 lines 172-181
 func show_revive_popup():
 	var ui = get_tree().get_first_node_in_group("ui")
 	ui.show_revive_popup()
 	revive_pending = true
+
 
 func hide_revive_popup():
 	var ui = get_tree().get_first_node_in_group("ui")

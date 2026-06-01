@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cv3aqss2l1a4i" path="res://assets/MazeEnvironmentScreenShot.png" id="4_jatwx"]
 [ext_resource type="Texture2D" uid="uid://dypamsyygkj2k" path="res://assets/MemoryCardGameScreenShot.png" id="5_dauer"]
 [ext_resource type="Texture2D" uid="uid://dw7y7xsvoqgtg" path="res://assets/TheGrieverScreenShot.png" id="6_aty2d"]
+[ext_resource type="Texture2D" uid="uid://hpipl1hi31c8" path="res://assets/PowerUpScreenShot.png" id="7_vs56w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n45e2"]
 bg_color = Color(0, 0.2221455, 0.08975855, 1)
@@ -144,7 +145,7 @@ theme_override_constants/shadow_offset_y = 2
 theme_override_constants/outline_size = 16
 bbcode_enabled = true
 text = "[font_size=30]
-Griever
+The Griever
 Input: The player enters the Griever’s trigger zone
 Output: The Griever spawns and begins chasing the player
 [/font_size]
@@ -155,6 +156,30 @@ horizontal_alignment = 1
 [node name="TextureRect5" type="TextureRect" parent="ScrollContainer/VBoxContainer" unique_id=1476785851]
 layout_mode = 2
 texture = ExtResource("6_aty2d")
+stretch_mode = 5
+
+[node name="InputsAndOutputs3" type="RichTextLabel" parent="ScrollContainer/VBoxContainer" unique_id=92411406]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 16
+bbcode_enabled = true
+text = "[font_size=30]
+Revive Power-Up
+Input: The player collects the revive power‑up by entering its trigger zone.
+Output:  The player gains a one‑time revive option. When the player dies, a YES/NO popup appears, 
+allowing them to choose whether to use the revive.
+[/font_size]
+"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="TextureRect6" type="TextureRect" parent="ScrollContainer/VBoxContainer" unique_id=2027641513]
+layout_mode = 2
+texture = ExtResource("7_vs56w")
 stretch_mode = 5
 
 [node name="BackButton" type="Button" parent="." unique_id=938720133]

@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://b8u14gf2pug5b"]
+
+[ext_resource type="Script" uid="uid://do8ono5gmfhv5" path="res://Scenes/SystemManual.gd" id="1_vkkdg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eujf8"]
+bg_color = Color(0.36862746, 0.5764706, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vkkdg"]
+bg_color = Color(0, 0.22352941, 0.09019608, 1)
+
+[node name="SystemManual" type="Node2D" unique_id=1999413432]
+script = ExtResource("1_vkkdg")
+
+[node name="Control" type="Control" parent="." unique_id=1465614080]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1144.0
+offset_bottom = 648.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=1665655288]
+layout_mode = 0
+offset_left = -23.0
+offset_top = -20.0
+offset_right = 2068.0
+offset_bottom = 1088.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_eujf8")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/PanelContainer" unique_id=1308256841]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/PanelContainer/ScrollContainer" unique_id=1358260052]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99116415, 0.99116427, 0.99116415, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.22352941, 0.09019608, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_vkkdg")
+text = "                                                                                                                  
+                                                                                         SYSTEM MANUAL
+
+             How to Install:
+           - Download the game
+           - Extract files
+           - Open executable
+
+
+           Minimum Requirements:
+          - 4GB RAM
+          - Intel i3 or better
+
+
+           Troubleshooting:
+           - Restart game if it crashes
+           - Reinstall if files are missing"
+
+[node name="BackButton" type="Button" parent="Control" unique_id=1109994594]
+layout_mode = 0
+offset_left = 1761.0
+offset_right = 1862.0
+offset_bottom = 82.0
+theme_override_font_sizes/font_size = 35
+text = "Back"
+
+[connection signal="pressed" from="Control/BackButton" to="." method="_on_back_button_pressed"]

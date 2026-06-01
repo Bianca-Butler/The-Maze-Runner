@@ -1,6 +1,7 @@
 extends Control
 
 func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	$ColorRect.color = Color.BLACK
 	$ColorRect.modulate = Color(1, 1, 1, 0)
 
@@ -22,7 +23,7 @@ func _on_button_3_pressed() -> void:
 
 
 func _on_button_4_pressed() -> void:
-	pass # Replace with function body.
+	get_tree().change_scene_to_file("res://Scenes/SystemManual.tscn")
 
 
 func _on_button_2_pressed() -> void:
