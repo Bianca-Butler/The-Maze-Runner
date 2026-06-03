@@ -23,7 +23,6 @@ var screen_size := Vector2()
 var game_over := false
 var revive_pending := false # Author: Bianca Butler bb3424 line 24
 
-
 func _ready():
 	# Author: Bianca Butler bb3424 lines 28-33
 	#Reset revive_pending on new level
@@ -31,14 +30,12 @@ func _ready():
 	game_over = false
 	revive_pending = false
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-
 	# Fix: Use the global variable, don't create a local one with 'var'
 	screen_size = get_viewport_rect().size
 	x = screen_size.x / 7
 	y = screen_size.y / 2
 	speed_y = 0.0
 	randomize()
-
 
 func _process(delta):
 	# Author: Bianca Butler bb3424 lines 43-45
@@ -140,8 +137,8 @@ func _input(event):
 func _draw():
 	var default_font = Control.new().get_theme_default_font()
 	if not game_started:
-		draw_string(default_font, Vector2(screen_size.x/2 - 170, screen_size.y/2 - 60), "FLAPPY BIRD GAME", HORIZONTAL_ALIGNMENT_CENTER, -1, 48)
-		draw_string(default_font, Vector2(screen_size.x/2 - 170, screen_size.y/2 + 60), "Score 5 points To Win!", HORIZONTAL_ALIGNMENT_CENTER, -1, 42)
+		draw_string(default_font, Vector2(screen_size.x/2 - 170, screen_size.y/2 - 60), "Welome to FLAPPY BIRD GAME", HORIZONTAL_ALIGNMENT_CENTER, -1, 48)
+		draw_string(default_font, Vector2(screen_size.x/2 - 170, screen_size.y/2 + 60), "You need to Score 5 points To Win!", HORIZONTAL_ALIGNMENT_CENTER, -1, 42)
 		# Draw the ball in a preview position
 		draw_circle(Vector2(x, y), circle_radius, Color.GHOST_WHITE)
 		return # Stop drawing the rest of the game until we start
